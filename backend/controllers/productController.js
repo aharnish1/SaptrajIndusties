@@ -132,7 +132,7 @@ const updateProduct = async (req, res) => {
       if (currentProduct.image) {
         await deleteOldImage(currentProduct.image);
       }
-      imagePath = `uploads/products/${req.file.filename}`;
+      imagePath = `uploads/projects/${req.file.filename}`;
     }
 
     const updatedProduct = await Product.findByIdAndUpdate(

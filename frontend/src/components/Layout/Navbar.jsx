@@ -4,6 +4,18 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import logo from '../../assets/logo.png';
 
+// Canonical project categories used across the public website.
+// Slugs are SEO-friendly and map to the exact category strings stored in MongoDB.
+const PROJECT_CATEGORIES = [
+  { name: 'Automation', slug: 'automation' },
+{ name: 'Car Parking', slug: 'car-parking' },
+{ name: 'Earth moving & Construction', slug: 'earth-moving-construction' },
+{ name: 'Electrical Transformer', slug: 'electrical-transformer' },
+{ name: 'Packaging & Special Purpose Machines (SPM)', slug: 'packaging-special-purpose-machines' },
+{ name: 'General Heavy Engineering & Industrial Manufacturing', slug: 'general-heavy-engineering-industrial-manufacturing' },
+{ name: 'Mining Sector', slug: 'mining-sector' },
+];
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -39,9 +51,14 @@ const Navbar = () => {
       ]
     },
     { name: 'Services', path: '/services' },
-    { name: 'Products', path: '/products' },
-    { name: 'Projects', path: '/projects' },
-    { name: 'Careers', path: '/careers' },
+    { 
+      name: 'Projects', 
+      path: '/projects',
+      dropdown: PROJECT_CATEGORIES.map(cat => ({
+        name: cat.name,
+        path: `/projects/${cat.slug}`,
+      }))
+    },
     { name: 'Contact', path: '/contact' },
   ];
 
@@ -85,7 +102,7 @@ return (
                   <div key={link.name} className="relative group">
                     <button
                       className={`text-xs xl:text-sm font-semibold tracking-wider uppercase transition-colors flex items-center gap-1 font-body ${
-                        link.dropdown.some(item => location.pathname === item.path) 
+                        location.pathname === link.path || link.dropdown.some(item => location.pathname === item.path) 
                           ? 'text-accent-primary text-glow-subtle' 
                           : 'text-text-muted hover:text-text-primary'
                       }`}
@@ -210,7 +227,7 @@ return (
                       <button 
                         onClick={() => setOpenDropdown(isOpen ? null : link.name)}
                         className={`flex items-center justify-between w-full min-h-[52px] py-3 px-4 rounded-lg border transition-all focus:outline-none focus:ring-2 focus:ring-[#f59e0b] ${
-                          isOpen || link.dropdown.some(item => location.pathname === item.path)
+                          isOpen || location.pathname === link.path || link.dropdown.some(item => location.pathname === item.path)
                             ? 'bg-[#111111] border-[#f59e0b] shadow-[0_0_10px_rgba(245,158,11,0.1)] text-[#ffffff]' 
                             : 'bg-[#111111] border-[#222222] text-[#ffffff] hover:border-[#f59e0b] hover:shadow-[0_0_10px_rgba(245,158,11,0.1)]'
                         }`}

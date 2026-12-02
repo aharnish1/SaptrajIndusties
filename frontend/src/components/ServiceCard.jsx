@@ -69,9 +69,9 @@ const ServiceCard = ({ service, index }) => {
             </p>
 
             {/* Service Stats */}
-            {service.stats && (
+            {/* {service.stat && (
               <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-3 sm:mb-4">
-                {service.stats.map((stat, statIndex) => (
+                {service.stat.map((stat, statIndex) => (
                   <span
                     key={statIndex}
                     className="px-2 py-0.5 sm:px-3 sm:py-1 bg-accent-primary/10 border border-accent-primary/20 rounded-full text-[10px] sm:text-xs text-accent-primary font-body"
@@ -80,7 +80,7 @@ const ServiceCard = ({ service, index }) => {
                   </span>
                 ))}
               </div>
-            )}
+            )} */}
           </div>
 
           {/* Bottom Section with CTA */}

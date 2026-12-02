@@ -406,6 +406,16 @@ const Inquiries = () => {
               </span>
             </div>
 
+             <div>
+              <label className="block text-gray-400 text-sm mb-2">
+                Message
+              </label>
+
+              <span className={`px-2 py-1 text-xs rounded border ${getStatusColor(selectedInquiry.message)}`}>
+                {selectedInquiry.message}
+              </span>
+            </div>
+
             {/* File Attachment Section */}
             {selectedInquiry.attachment && (
               <div>

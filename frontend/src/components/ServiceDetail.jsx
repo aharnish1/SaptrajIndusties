@@ -26,7 +26,8 @@ import {
   Hammer,
   Sparkles,
   Paintbrush,
-  BrushCleaning
+  BrushCleaning,
+  GaugeIcon
 } from 'lucide-react';
 import Button from './UI/Button';
 import ServiceHero3D from './services/ServiceHero3D';
@@ -43,28 +44,29 @@ import Welding from '../assets/infrastructurePhotoes/Welding.png';
 
 // Service data with comprehensive information
 const serviceData = {
-  'cnc-laser-cutting': {
+ 'cnc-laser-cutting': {
     id: 'cnc-laser-cutting',
     title: 'CNC Laser Cutting',
     subtitle: 'Advanced Precision Cutting Technology',
     tagline: 'Precision Cutting Technology',
     description: 'Advanced CNC laser cutting services delivering unparalleled precision and speed for complex metal fabrication projects.',
     heroImage: laserCutting3,
-    model: '/models/cnc-laser-machine.glb',
-    features: [
-      '±0.1mm precision accuracy',
+    feature: [
+      'Bed Size: 6.5m * 2.5m',
+      '0.5mm to 40mm cutting thickness',
       'High-speed cutting up to 35m/min',
       'Complex geometries support',
-      'Clean, burr-free edges',
+      'Clean, burr free edges',
       'Automated material handling',
       'Real-time quality monitoring'
     ],
     overview: {
-      technology: 'State-of-the-art Bodor Fiber Laser cutting systems with advanced CNC control',
-      precision: '±0.1mm tolerance accuracy for intricate designs and tight specifications',
+      technology: 'State of the art Bodor Fiber Laser cutting systems with advanced CNC control',
+      bedsize: '6.5m*2.5m',
+      precision: '0.5mm to 40mm cutting thickness',
       materials: 'Expertise in cutting stainless steel, mild steel, aluminum, brass, and copper',
       quality : 'Smooth, burr-free edges with minimal heat distortion and strict dimensional inspection',
-      capacity: 'Cutting capacity up to 25mm thickness with 12kW laser power',
+      capacity: 'Cutting capacity up to 40mm thickness with 12kW laser power',
       speed: 'High-speed cutting up to 35m/min for optimal productivity',
       automation: 'Fully automated material handling and nesting optimization'
     },
@@ -72,8 +74,8 @@ const serviceData = {
       {
         icon: Target,
         title: 'Precision Cutting',
-        description: 'Ultra-precise cutting with ±0.1mm tolerance for complex geometries',
-        features: ['±0.1mm accuracy', 'Complex geometries', 'Clean edges', 'No material distortion']
+        description: 'Ultra-precise cutting for complex geometries',
+        features: ['Complex geometries', 'Clean edges', 'No material distortion']
       },
       {
         icon: Zap,
@@ -134,30 +136,30 @@ const serviceData = {
       }
     ],
     features: [
-      {
-        icon: Award,
-        title: 'ISO 9001:2015 Certified',
-        description: 'Internationally recognized quality management system'
-      },
-      {
-        icon: Gauge,
-        title: '±0.1mm Precision',
-        description: 'Industry-leading accuracy for tight tolerance requirements'
-      },
-      {
-        icon: Zap,
-        title: '12kW Laser Power',
-        description: 'High-power cutting for thick materials and fast processing'
-      },
-      {
-        icon: Clock,
-        title: '24/7 Operation',
-        description: 'Continuous operation for urgent project requirements'
-      }
-    ],
-    stats: [
-      { value: '±0.1mm', label: 'Cutting Precision' },
-      { value: '25mm', label: 'Max Thickness' },
+  {
+    icon: Gauge,
+    title: 'Bed Size',
+    description: '6.5m * 2.5m'
+  },
+  {
+    icon: Target,
+    title: 'Cutting Thickness',
+    description: '0.5mm to 40mm'
+  },
+  {
+    icon: Zap,
+    title: '12kW Laser Power',
+    description: 'High-power cutting for thick materials and fast processing'
+  },
+  {
+    icon: Clock,
+    title: '24/7 Operation',
+    description: 'Continuous operation for urgent project requirements'
+  }
+],
+    stat: [
+      { value: '0.5 - 40mm', label: 'Cutting Thickness' },
+      { value: '6.5m * 2.5m', label: 'Bed Size' },
       { value: '35m/min', label: 'Cutting Speed' },
       { value: '500+', label: 'Projects Completed' }
     ]
@@ -170,10 +172,9 @@ const serviceData = {
     description: 'Advanced CNC bending services ensuring perfect angles and tight tolerances for sheet metal fabrication.',
     heroImage: CNCBending1,
     model: '/models/cnc-bending-machine.glb',
-    features: [
-      '±0.5° angle accuracy',
-      '200 ton bending capacity',
-      '4m maximum length',
+    feature: [
+      'CNC press bed machine with 6m bed size',
+      '400 ton bending capacity',
       'Complex bend sequences',
       'Automated angle compensation',
       'Multi-axis control'
@@ -189,16 +190,16 @@ const serviceData = {
     },
     capabilities: [
       {
-        icon: Target,
-        title: 'Angle Precision',
-        description: 'Precise angle control with ±0.5 degree accuracy',
-        features: ['±0.5° accuracy', 'Complex bends', 'Multi-axis control', 'Repeatable results']
-      },
+  icon: Target,
+  title: 'CNC Press Bed',
+  description: 'CNC press bed machine with 6m bed size',
+  features: ['6m bed size']
+},
       {
         icon: Hammer,
         title: 'Heavy Capacity',
         description: 'High-capacity bending for thick materials and large parts',
-        features: ['200 ton capacity', '4m length', 'Thick materials', 'Large parts']
+        features: ['400 ton capacity', '6m length', 'Thick materials', 'Large parts']
       },
       {
         icon: Cog,
@@ -265,7 +266,7 @@ const serviceData = {
       },
       {
         icon: Hammer,
-        title: '200 Ton Capacity',
+        title: '400 Ton Capacity',
         description: 'High-capacity bending for heavy-duty applications'
       },
       {
@@ -274,22 +275,22 @@ const serviceData = {
         description: 'State-of-the-art CNC control systems'
       }
     ],
-    stats: [
+    stat: [
       { value: '±0.5°', label: 'Angle Accuracy' },
-      { value: '200 tons', label: 'Bending Capacity' },
-      { value: '4m', label: 'Max Length' },
+      { value: '400 tons', label: 'Bending Capacity' },
+      { value: '6m', label: 'Max Length' },
       { value: '300+', label: 'Projects Completed' }
     ]
   },
-  'mig-arc-welding': {
-    id: 'mig-arc-welding',
-    title: 'MIG & Arc Welding',
-    subtitle: 'Professional Welding Technology',
-    tagline: 'Professional Welding Solutions',
-    description: 'Expert MIG and arc welding services by certified professionals for high-strength industrial assemblies.',
+  'fabrication': {
+    id: 'fabrication',
+    title: 'Fabrication',
+    subtitle: 'Industrial Fabrication Technology',
+    tagline: 'Industrial Fabrication Solutions',
+    description: 'Expert industrial fabrication services by certified professionals for high-strength assemblies, including MIG and arc welding, cutting, forming, and assembly.',
     heroImage: Welding,
     model: '/models/welding-machine.glb',
-    features: [
+    feature: [
       'AWS D1.1 certified',
       '50mm material thickness',
       '100% quality pass rate',
@@ -394,443 +395,83 @@ const serviceData = {
         description: 'High-strength welds for critical applications'
       }
     ],
-    stats: [
+    stat: [
       { value: 'AWS D1.1', label: 'Certification' },
       { value: '50mm', label: 'Max Thickness' },
       { value: '100%', label: 'Quality Pass Rate' },
       { value: '400+', label: 'Projects Completed' }
     ]
   },
-  'structural-fabrication': {
-    id: 'structural-fabrication',
-    title: 'Structural Fabrication',
-    subtitle: 'Heavy-Duty Steel Technology',
-    tagline: 'Heavy-Duty Steel Solutions',
-    description: 'Comprehensive structural steel fabrication for large-scale industrial projects with precision engineering.',
-    heroImage: CompleteWork1,
-    model: '/models/fabrication-machine.glb',
-    features: [
-      '150mm material thickness',
-      '600mm beam capacity',
-      '500 tons monthly capacity',
-      'Large-scale assembly',
-      'Precision engineering',
-      'Structural integrity testing'
-    ],
-    overview: {
-      technology: 'Advanced structural fabrication with precision engineering',
-      capacity : 'Fabrication of heavy-duty structures, platforms, frames, and industrial assemblies ',
-      automation : 'CNC cutting, precision fabrication, and streamlined assembly workflows ',
-      scale: 'Large-scale fabrication capacity for major industrial projects',
-      precision : '±1mm fabrication accuracy for structural frames, platforms, and heavy steel assemblies.',
-      materials: 'Expertise in structural steel, heavy plates, and beams',
-      equipment: 'State-of-the-art fabrication equipment and handling systems',
-      quality: 'Rigorous quality control and structural integrity testing',
-      delivery: 'Complete fabrication, finishing, and delivery solutions'
-    },
-    capabilities: [
-      {
-        icon: Hammer,
-        title: 'Heavy Fabrication',
-        description: 'Large-scale structural steel fabrication capabilities',
-        features: ['Heavy components', 'Large assemblies', 'Industrial strength', 'Precision engineering']
-      },
-      {
-        icon: Target,
-        title: 'Precision Engineering',
-        description: 'Accurate fabrication with tight tolerance capacity',
-        features: ['Tight tolerances', 'Accurate cutting', 'Precise assembly', 'Quality control']
-      },
-      {
-        icon: Shield,
-        title: 'Quality Assurance',
-        description: 'Comprehensive testing and quality verification',
-        features: ['Structural testing', 'Quality inspection', 'Compliance checks', 'Documentation']
-      },
-      {
-        icon: Factory,
-        title: 'Advanced Equipment',
-        description: 'State-of-the-art fabrication and handling equipment',
-        features: ['Modern equipment', 'Handling systems', 'Precision tools', 'Efficient processes']
-      }
-    ],
-    materials: [
-      { name: 'Structural Steel', thickness: '6mm - 100mm', applications: 'Beams, columns, frameworks' },
-      { name: 'Heavy Plates', thickness: '10mm - 150mm', applications: 'Base plates, connections' },
-      { name: 'H-Beams', size: '100mm - 600mm', applications: 'Structural support, columns' },
-      { name: 'I-Beams', size: '100mm - 500mm', applications: 'Floor systems, bridges' }
-    ],
-    industries: [
-      { name: 'Construction', applications: 'Building frameworks, structural support' },
-      { name: 'Infrastructure', applications: 'Bridges, tunnels, industrial facilities' },
-      { name: 'Energy', applications: 'Power plants, renewable energy structures' },
-      { name: 'Manufacturing', applications: 'Factory structures, equipment frames' }
-    ],
-    process: [
-      {
-        step: 1,
-        title: 'Engineering Design',
-        description: 'Structural design and engineering analysis'
-      },
-      {
-        step: 2,
-        title: 'Material Procurement',
-        description: 'Quality material selection and procurement'
-      },
-      {
-        step: 3,
-        title: 'Fabrication',
-        description: 'Precision cutting, forming, and assembly'
-      },
-      {
-        step: 4,
-        title: 'Quality Testing',
-        description: 'Structural testing and quality verification'
-      },
-      {
-        step: 5,
-        title: 'Installation Support',
-        description: 'On-site installation and support'
-      }
-    ],
-    features: [
-      {
-        icon: Award,
-        title: 'ISO 9001:2015 Certified',
-        description: 'Quality management system for structural fabrication'
-      },
-      {
-        icon: Hammer,
-        title: 'Heavy Capacity',
-        description: 'Large-scale fabrication capabilities'
-      },
-      {
-        icon: Target,
-        title: 'Precision Engineering',
-        description: 'Accurate fabrication with tight tolerances'
-      },
-      {
-        icon: Shield,
-        title: 'Structural Integrity',
-        description: 'Comprehensive testing and quality assurance'
-      }
-    ],
-    stats: [
-      { value: '150mm', label: 'Max Thickness' },
-      { value: '600mm', label: 'Max Beam Size' },
-      { value: '500 tons', label: 'Monthly Capacity' },
-      { value: '200+', label: 'Major Projects' }
-    ]
-  },
-  'sheet-metal-fabrication': {
-    id: 'sheet-metal-fabrication',
-    title: 'Sheet Metal Fabrication',
-    subtitle: 'Comprehensive Metal Technology',
-    tagline: 'Comprehensive Metal Solutions',
-    description: 'End-to-end sheet metal fabrication from prototyping to mass production with precision engineering.',
-    heroImage: Raw1,
-    model: '/models/sheet-metal-machine.glb',
-    features: [
-      '0.5mm - 8mm thickness range',
-      '10,000+ monthly parts capacity',
-      'Complete fabrication solutions',
-      'Design to delivery workflow',
-      'High-volume production',
-      'Precision manufacturing'
-    ],
-    overview: {
-      technology: 'Comprehensive sheet metal fabrication with advanced equipment',
-      precision : '±0.2mm fabrication accuracy for complex sheet metal componentss ' ,
-      materials : 'Expertise in stainless steel, mild steel, galvanized steel, aluminum, and sheets',
-      automation : 'CNC laser cutting, precision bending, and automated fabrication workflows ',
-      range: 'Complete fabrication from thin gauge to heavy sheet metal',
-      processes: 'Cutting, bending, forming, welding, and assembly services',
-      quality: 'Rigorous quality control and precision manufacturing',
-      capacity: 'High-volume production capabilities with flexible scheduling',
-      integration: 'Integrated fabrication and assembly solutions'
-    },
-    capabilities: [
-      {
-        icon: Package,
-        title: 'Complete Solutions',
-        description: 'End-to-end fabrication from design to finished product',
-        features: ['Complete fabrication', 'Design to delivery', 'Integrated processes', 'Quality control']
-      },
-      {
-        icon: Target,
-        title: 'Precision Manufacturing',
-        description: 'Accurate fabrication with tight tolerance capacity',
-        features: ['Tight tolerances', 'Precision cutting', 'Accurate forming', 'Quality assembly']
-      },
-      {
-        icon: Zap,
-        title: 'High Volume',
-        description: 'Large-scale production capabilities',
-        features: ['Mass production', 'High capacity', 'Efficient processes', 'Quick turnaround']
-      },
-      {
-        icon: Shield,
-        title: 'Quality Assurance',
-        description: 'Comprehensive quality control systems',
-        features: ['Quality inspection', 'Process control', 'Testing', 'Documentation']
-      }
-    ],
-    materials: [
-      { name: 'Stainless Steel', thickness: '0.5mm - 6mm', applications: 'Enclosures, decorative components' },
-      { name: 'Mild Steel', thickness: '0.5mm - 8mm', applications: 'General fabrication, structural' },
-      { name: 'Aluminum', thickness: '0.5mm - 6mm', applications: 'Lightweight components, aerospace' },
-      { name: 'Galvanized Steel', thickness: '0.5mm - 4mm', applications: 'Outdoor applications, enclosures' }
-    ],
-    industries: [
-      { name: 'Electronics', applications: 'Enclosures, chassis, mounting hardware' },
-      { name: 'Automotive', applications: 'Body components, brackets, interior parts' },
-      { name: 'Appliances', applications: 'Housings, frames, decorative panels' },
-      { name: 'Construction', applications: 'Architectural panels, decorative elements' }
-    ],
-    process: [
-      {
-        step: 1,
-        title: 'Design & Prototyping',
-        description: 'CAD design and rapid prototyping'
-      },
-      {
-        step: 2,
-        title: 'Material Preparation',
-        description: 'Material selection and preparation'
-      },
-      {
-        step: 3,
-        title: 'Fabrication',
-        description: 'Cutting, bending, forming, and assembly'
-      },
-      {
-        step: 4,
-        title: 'Finishing',
-        description: 'Surface treatment and finishing'
-      },
-      {
-        step: 5,
-        title: 'Quality Control',
-        description: 'Final inspection and delivery'
-      }
-    ],
-    features: [
-      {
-        icon: Award,
-        title: 'ISO 9001:2015 Certified',
-        description: 'Quality management system for sheet metal fabrication'
-      },
-      {
-        icon: Package,
-        title: 'Complete Solutions',
-        description: 'End-to-end fabrication capabilities'
-      },
-      {
-        icon: Zap,
-        title: 'High Volume',
-        description: 'Large-scale production capacity'
-      },
-      {
-        icon: Target,
-        title: 'Precision Quality',
-        description: 'High-precision manufacturing'
-      }
-    ],
-    stats: [
-      { value: '0.5mm', label: 'Min Thickness' },
-      { value: '8mm', label: 'Max Thickness' },
-      { value: '10,000+', label: 'Monthly Parts' },
-      { value: '600+', label: 'Projects Completed' }
-    ]
-  },
-  'electric-panel-fabrication': {
-    id: 'electric-panel-fabrication',
-    title: 'Electric Panel Fabrication',
-    subtitle: 'Custom Control Technology',
-    tagline: 'Custom Control Solutions',
-    description: 'Custom engineered electric control panels built to exact specifications with precision manufacturing.',
-    heroImage:Raw2,
-    model: '/models/electric-panel-machine.glb',
-    features: [
-      'IEC/UL compliant',
-      'Custom design engineering',
-      'Full assembly service',
-      'Electrical testing',
-      'Technical documentation',
-      'Quality certification'
-    ],
-    overview: {
-      technology: 'Advanced electrical panel fabrication with precision engineering',
-      precision : 'Precision panel assembly with organized wiring and industry-standard layouts',
-      materials : 'Fabrication using CRCA sheets, stainless steel, aluminum enclosures, copper busbars, and electrical components',
-      capacity : ' Custom-built electrical panels for industrial, commercial, and automation applications' ,
-      automation : 'Modern assembly techniques with CNC panel fabrication and precision component integration ',
-      quality : 'Thorough electrical testing, inspection, and compliance with industry safety standardss '
-    },
-    capabilities: [
-      {
-        icon: Cpu,
-        title: 'Custom Engineering',
-        description: 'Tailored panel design and engineering solutions',
-        features: ['Custom design', 'Engineering support', 'Specification compliance', 'Technical documentation']
-      },
-      {
-        icon: Shield,
-        title: 'Quality Compliance',
-        description: 'IEC and UL compliant manufacturing process',
-        features: ['IEC standards', 'UL compliance', 'Safety standards', 'Quality certification']
-      },
-      {
-        icon: Target,
-        title: 'Precision Assembly',
-        description: 'Accurate component assembly and integration',
-        features: ['Precision assembly', 'Component integration', 'Wiring quality', 'Connection reliability']
-      },
-      {
-        icon: Zap,
-        title: 'Testing & Verification',
-        description: 'Comprehensive electrical testing and validation',
-        features: ['Electrical testing', 'Safety verification', 'Performance testing', 'Quality assurance']
-      }
-    ],
-    materials: [
-      { name: 'Stainless Steel', thickness: '1mm - 3mm', applications: 'Industrial enclosures, harsh environments' },
-      { name: 'Mild Steel', thickness: '1mm - 2mm', applications: 'General purpose panels, cost-effective' },
-      { name: 'Aluminum', thickness: '1mm - 4mm', applications: 'Lightweight panels, portable equipment' },
-      { name: 'Galvanized Steel', thickness: '1mm - 2mm', applications: 'Outdoor panels, weather resistance' }
-    ],
-    industries: [
-      { name: 'Manufacturing', applications: 'Machine control panels, automation systems' },
-      { name: 'Energy', applications: 'Power distribution, renewable energy control' },
-      { name: 'Infrastructure', applications: 'Building management, traffic control' },
-      { name: 'Telecommunications', applications: 'Network equipment, data centers' }
-    ],
-    process: [
-      {
-        step: 1,
-        title: 'Requirements Analysis',
-        description: 'Technical requirements and specifications analysis'
-      },
-      {
-        step: 2,
-        title: 'Design Engineering',
-        description: 'Panel design and engineering documentation'
-      },
-      {
-        step: 3,
-        title: 'Fabrication',
-        description: 'Precision panel fabrication and component preparation'
-      },
-      {
-        step: 4,
-        title: 'Assembly & Wiring',
-        description: 'Component assembly and electrical wiring'
-      },
-      {
-        step: 5,
-        title: 'Testing & Delivery',
-        description: 'Electrical testing and quality delivery'
-      }
-    ],
-    features: [
-      {
-        icon: Award,
-        title: 'IEC/UL Compliant',
-        description: 'International standards compliance'
-      },
-      {
-        icon: Cpu,
-        title: 'Custom Engineering',
-        description: 'Tailored design solutions'
-      },
-      {
-        icon: Shield,
-        title: 'Quality Testing',
-        description: 'Comprehensive electrical testing'
-      },
-      {
-        icon: Target,
-        title: 'Precision Assembly',
-        description: 'High-quality component assembly'
-      }
-    ],
-    stats: [
-      { value: 'IEC/UL', label: 'Compliance' },
-      { value: '100%', label: 'Testing Pass Rate' },
-      { value: '500+', label: 'Panels Delivered' },
-      { value: '50+', label: 'Custom Designs' }
-    ]
-  },
-  'industrial-painting-services': {
-    id: 'industrial-painting-services',
-    title: 'Industrial Painting Services',
-    subtitle: 'Professional Surface Coating Technology',
-    tagline: 'Advanced Painting & Coating Solutions',
-    description: 'Professional industrial painting and protective coating services for fabricated structures, machinery, and industrial equipment.',
+  'painting-shot-blasting': {
+    id: 'painting-shot-blasting',
+    title: 'Painting & Shot Blasting',
+    subtitle: 'Industrial Surface Preparation & Finishing',
+    tagline: 'Surface Protection. Precision Finish.',
+    description: 'Comprehensive industrial shot blasting and painting services for fabricated components, machinery, structural steel, and industrial equipment. We deliver reliable surface preparation, enhanced corrosion resistance, and high-quality finishes for demanding industrial applications.',
     heroImage: Painting1,
     model: '/models/painting-machine.glb',
 
-    features: [
-      'Powder coating solutions',
-      'Anti-corrosion protection',
+    feature: [
+      'Industrial shot blasting',
+      'Surface rust and scale removal',
       'Industrial spray painting',
       'Surface preparation',
-      'Heat resistant coatings',
-      'Premium finish quality'
+      'Protective coating application',
+      'Uniform and durable finishes'
     ],
 
     overview: {
-      technology: 'Advanced industrial spray painting and powder coating systems with precision finishing.',
-      precision: 'Uniform coating thickness with superior adhesion and long-lasting durability.',
-      materials: 'Expertise in coating mild steel, stainless steel, aluminum, and fabricated structures.',
-      capacity: 'Large-scale industrial painting for machinery, panels, structures, and fabricated products.',
-      automation: 'Modern spray systems and controlled curing processes for premium quality finishes.',
-      quality: 'Strict surface preparation and coating quality inspection for long-term performance.'
+      technology: 'Industrial shot blasting equipment and professional painting systems for effective surface preparation and high-quality finishing.',
+      precision: 'Consistent surface preparation and uniform coating application for reliable adhesion and finish quality.',
+      materials: 'Surface treatment and coating expertise for mild steel, structural steel, fabricated components, machinery, and industrial equipment.',
+      capacity: 'Industrial surface preparation and painting for large structures, heavy fabricated assemblies, machinery, and customized components.',
+      automation: 'Efficient blasting and painting processes designed for consistent results, productivity, and quality finishing.',
+      quality: 'Careful inspection of surface cleanliness, coating uniformity, adhesion, and final finish quality.'
     },
 
     capabilities: [
       {
         icon: Paintbrush,
-        title: 'Premium Finishing',
-        description: 'High-quality industrial finishing with smooth and durable coatings.',
+        title: 'Industrial Painting',
+        description: 'Professional industrial painting solutions providing durable finishes and reliable protection for fabricated products and machinery.',
         features: [
-          'Smooth finish',
-          'Uniform coating',
-          'Premium aesthetics',
-          'Long durability'
+          'Uniform paint application',
+          'Durable surface finish',
+          'Custom color options',
+          'Enhanced product appearance'
         ]
       },
       {
         icon: Shield,
-        title: 'Anti-Corrosion Protection',
-        description: 'Protective coatings to prevent rust and environmental damage.',
+        title: 'Corrosion Protection',
+        description: 'Protective coating solutions that help improve resistance against corrosion, moisture, and environmental exposure.',
         features: [
-          'Rust prevention',
+          'Corrosion resistance',
+          'Rust protection',
           'Weather resistance',
-          'Chemical resistance',
-          'Industrial protection'
+          'Extended service life'
         ]
       },
       {
         icon: Factory,
-        title: 'Large Scale Painting',
-        description: 'Industrial painting solutions for heavy machinery and structures.',
+        title: 'Shot Blasting',
+        description: 'Mechanical surface cleaning to remove rust, scale, contaminants, and old surface residues before coating.',
         features: [
-          'Heavy structures',
-          'Machine coating',
-          'Fabricated parts',
-          'Bulk processing'
+          'Rust and scale removal',
+          'Surface cleaning',
+          'Improved coating adhesion',
+          'Consistent surface preparation'
         ]
       },
       {
         icon: Zap,
-        title: 'Modern Coating Technology',
-        description: 'Advanced spray systems and powder coating technology.',
+        title: 'Surface Finishing',
+        description: 'Complete surface preparation and finishing processes for industrial components and fabricated assemblies.',
         features: [
-          'Powder coating',
-          'Spray painting',
-          'Fast curing',
-          'Efficient process'
+          'Surface conditioning',
+          'Pre-paint preparation',
+          'Protective coatings',
+          'Quality finish inspection'
         ]
       }
     ],
@@ -839,76 +480,76 @@ const serviceData = {
       {
         name: 'Mild Steel',
         thickness: 'All Sizes',
-        applications: 'Industrial structures, fabricated products'
+        applications: 'Industrial structures, fabricated products, machinery components'
+      },
+      {
+        name: 'Structural Steel',
+        thickness: 'All Sizes',
+        applications: 'Structural frameworks, beams, fabricated steel assemblies'
       },
       {
         name: 'Stainless Steel',
         thickness: 'All Sizes',
-        applications: 'Decorative and corrosion-resistant applications'
-      },
-      {
-        name: 'Aluminum',
-        thickness: 'All Sizes',
-        applications: 'Lightweight industrial components'
+        applications: 'Industrial components and specialized finishing applications'
       },
       {
         name: 'Heavy Fabricated Parts',
         thickness: 'Custom',
-        applications: 'Industrial machinery and structures'
+        applications: 'Industrial machinery, equipment, and heavy fabricated structures'
       }
     ],
 
     industries: [
       {
         name: 'Manufacturing',
-        applications: 'Industrial machines, fabricated structures'
+        applications: 'Industrial machinery, fabricated components, and production equipment'
       },
       {
         name: 'Construction',
-        applications: 'Structural steel and architectural components'
+        applications: 'Structural steel, fabricated assemblies, and construction equipment'
       },
       {
         name: 'Automotive',
-        applications: 'Industrial vehicle and component coatings'
+        applications: 'Automotive structures, industrial components, and equipment'
       },
       {
         name: 'Infrastructure',
-        applications: 'Outdoor industrial structures and equipment'
+        applications: 'Industrial installations, steel structures, and outdoor equipment'
       }
     ],
 
     process: [
       {
         step: 1,
-        title: 'Surface Preparation',
-        description: 'Cleaning, grinding, and preparation for coating adhesion.'
+        title: 'Surface Inspection',
+        description: 'Inspection of components to identify rust, scale, contaminants, and surface condition before processing.'
       },
       {
         step: 2,
-        title: 'Primer Application',
-        description: 'Application of industrial-grade primer coating.'
+        title: 'Shot Blasting',
+        description: 'Mechanical blasting to remove rust, scale, and impurities while preparing the surface for coating.'
       },
       {
         step: 3,
-        title: 'Painting & Coating',
-        description: 'Precision spray painting or powder coating process.'
+        title: 'Surface Preparation',
+        description: 'Cleaning and preparation of blasted components to ensure suitable conditions for paint application.'
       },
       {
         step: 4,
-        title: 'Curing Process',
-        description: 'Controlled curing for maximum durability and finish.'
+        title: 'Painting & Coating',
+        description: 'Application of industrial paint and protective coatings for uniform coverage and durability.'
       },
       {
         step: 5,
-        title: 'Quality Inspection',
-        description: 'Final inspection for coating quality and consistency.'
+        title: 'Final Quality Inspection',
+        description: 'Inspection of finished surfaces for coating consistency, coverage, appearance, and overall quality.'
       }
     ],
 
-    stats: [
+    stat: [
       {
-        value: '100%',
-        label: 'Coating Coverage'
+        value: '2-in-1',
+        label: 'Surface Treatment'
       },
       {
         value: '500+',
@@ -916,178 +557,14 @@ const serviceData = {
       },
       {
         value: 'Anti-Rust',
-        label: 'Protection'
+        label: 'Surface Protection'
       },
       {
         value: 'Premium',
         label: 'Finish Quality'
       }
     ]
-  },
-
-  'metal-surface-treatment': {
-    id: 'metal-surface-treatment',
-    title: 'Metal Surface Treatment',
-    subtitle: 'Advanced Surface Enhancement Technology',
-    tagline: 'Surface Protection & Treatment',
-    description: 'Professional surface treatment services including shot blasting, rust removal, polishing, and chemical treatment for industrial components.',
-    heroImage: SandBlasting1,
-    model: '/models/surface-treatment-machine.glb',
-
-    features: [
-      'Shot blasting',
-      'Rust removal',
-      'Chemical treatment',
-      'Surface polishing',
-      'Protective finishing',
-      'Industrial durability'
-    ],
-
-    overview: {
-      technology: 'Advanced surface preparation and treatment technologies for industrial-grade durability.',
-      precision: 'Uniform surface finishing and treatment processes for enhanced coating adhesion.',
-      materials: 'Surface treatment expertise for steel, stainless steel, aluminum, and fabricated components.',
-      capacity: 'Large-scale processing for industrial components and fabricated structures.',
-      automation: 'Modern blasting and polishing equipment for efficient production.',
-      quality: 'Strict inspection and quality standards for surface cleanliness and finish.'
-    },
-
-    capabilities: [
-      {
-        icon: BrushCleaning,
-        title: 'Surface Preparation',
-        description: 'Professional preparation for coating and fabrication.',
-        features: [
-          'Cleaning',
-          'Deburring',
-          'Grinding',
-          'Preparation'
-        ]
-      },
-      {
-        icon: Shield,
-        title: 'Rust Protection',
-        description: 'Protective treatment to improve durability and lifespan.',
-        features: [
-          'Rust removal',
-          'Corrosion control',
-          'Protection',
-          'Long durability'
-        ]
-      },
-      {
-        icon: Sparkles,
-        title: 'Polishing & Finishing',
-        description: 'Premium polishing and aesthetic surface finishing.',
-        features: [
-          'Smooth finish',
-          'Industrial polishing',
-          'Surface shine',
-          'Visual quality'
-        ]
-      },
-      {
-        icon: Factory,
-        title: 'Industrial Processing',
-        description: 'High-capacity treatment solutions for industrial fabrication.',
-        features: [
-          'Bulk processing',
-          'Heavy structures',
-          'Machine components',
-          'Industrial scale'
-        ]
-      }
-    ],
-
-    materials: [
-      {
-        name: 'Carbon Steel',
-        thickness: 'All Sizes',
-        applications: 'Industrial structures and fabricated parts'
-      },
-      {
-        name: 'Stainless Steel',
-        thickness: 'All Sizes',
-        applications: 'Food-grade and decorative finishing'
-      },
-      {
-        name: 'Aluminum',
-        thickness: 'All Sizes',
-        applications: 'Lightweight industrial components'
-      },
-      {
-        name: 'Heavy Machinery Parts',
-        thickness: 'Custom',
-        applications: 'Industrial machine restoration and finishing'
-      }
-    ],
-
-    industries: [
-      {
-        name: 'Manufacturing',
-        applications: 'Machine parts and fabricated structures'
-      },
-      {
-        name: 'Construction',
-        applications: 'Structural steel preparation and finishing'
-      },
-      {
-        name: 'Automotive',
-        applications: 'Vehicle and component treatment'
-      },
-      {
-        name: 'Industrial Equipment',
-        applications: 'Heavy equipment restoration and protection'
-      }
-    ],
-
-    process: [
-      {
-        step: 1,
-        title: 'Inspection',
-        description: 'Surface inspection and treatment planning.'
-      },
-      {
-        step: 2,
-        title: 'Cleaning & Preparation',
-        description: 'Removal of contaminants and preparation process.'
-      },
-      {
-        step: 3,
-        title: 'Surface Treatment',
-        description: 'Sand blasting, polishing, or chemical treatment.'
-      },
-      {
-        step: 4,
-        title: 'Protection Process',
-        description: 'Protective finishing and treatment application.'
-      },
-      {
-        step: 5,
-        title: 'Final Quality Check',
-        description: 'Inspection for finish quality and durability.'
-      }
-    ],
-
-    stats: [
-      {
-        value: '100%',
-        label: 'Surface Coverage'
-      },
-      {
-        value: 'Anti-Rust',
-        label: 'Protection'
-      },
-      {
-        value: 'Industrial',
-        label: 'Grade Finish'
-      },
-      {
-        value: '400+',
-        label: 'Projects Completed'
-      }
-    ]
-  }
+}
 };
 
 const ServiceDetail = () => {
@@ -1124,7 +601,7 @@ const ServiceDetail = () => {
 
   return (
     <div className="min-h-screen bg-deep-black">
-      <div className="container mx-auto px-6 md:px-12 pt-3">
+      <div className="container mx-auto w-full px-5 sm:px-8 md:px-12 lg:px-16 pt-3 ">
   <Link
     to="/services"
     className="
@@ -1497,7 +974,7 @@ const ServiceDetail = () => {
 
           {/* Features Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16">
-            {service.features.map((feature, index) => (
+            {service.feature.map((feature, index) => (
               <motion.div
                 key={index}
                 initial={{ opacity: 0, y: 30 }}
@@ -1510,7 +987,7 @@ const ServiceDetail = () => {
                   <CheckCircle size={32} className="text-black" />
                 </div>
                 <h3 className="text-xl font-bold text-white mb-3">{typeof feature === 'string' ? feature : feature.title || feature}</h3>
-                <p className="text-gray-300 text-sm">Precision cutting with advanced technology and quality assurance</p>
+                <p className="text-gray-300 text-sm">{typeof feature === 'string' ? feature : (feature.description || 'Precision cutting with advanced technology and quality assurance')}</p>
               </motion.div>
             ))}
           </div>

@@ -1,0 +1,74 @@
+/* ProjectDetail: scoped rich-text formatting for descriptions.
+   Does not touch global styles. Restores paragraph spacing + list rendering
+   overridden by Tailwind preflight, without forcing layout/width changes. */
+
+.project-rich-text {
+  /* long words / URLs wrap naturally; no horizontal overflow */
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+/* Paragraphs: real spacing between blocks, collapse inside */
+.project-rich-text p {
+  margin: 0 0 1em 0;
+  padding: 0;
+}
+.project-rich-text p:last-child {
+  margin-bottom: 0;
+}
+
+/* Line breaks */
+.project-rich-text br {
+  /* native <br> line break; spacing handled by line-height */
+}
+
+/* Headings / subheadings */
+.project-rich-text h1,
+.project-rich-text h2,
+.project-rich-text h3,
+.project-rich-text h4 {
+  font-family: inherit;
+  font-weight: 700;
+  line-height: 1.25;
+  color: #fff;
+  margin: 1.4em 0 0.5em 0;
+  padding: 0;
+}
+.project-rich-text h1:first-child,
+.project-rich-text h2:first-child,
+.project-rich-text h3:first-child,
+.project-rich-text h4:first-child {
+  margin-top: 0;
+}
+.project-rich-text h1 { font-size: 1.6em; }
+.project-rich-text h2 { font-size: 1.35em; }
+.project-rich-text h3 { font-size: 1.15em; }
+.project-rich-text h4 { font-size: 1em; }
+
+/* Lists: restore markers stripped by Tailwind preflight */
+.project-rich-text ul,
+.project-rich-text ol {
+  margin: 0 0 1em 1.5em;
+  padding: 0 0 0 1em;
+}
+.project-rich-text ul { list-style: disc outside; }
+.project-rich-text ol { list-style: decimal outside; }
+.project-rich-text ul ul { list-style: circle outside; }
+.project-rich-text ol ol { list-style: lower-alpha outside; }
+.project-rich-text li {
+  margin: 0.25em 0;
+  padding: 0;
+}
+.project-rich-text li::marker { color: currentColor; }
+
+/* Bold / italic */
+.project-rich-text strong,
+.project-rich-text b { font-weight: 700; }
+.project-rich-text em,
+.project-rich-text i { font-style: italic; }
+
+/* Keep inside nested content from overflowing */
+.project-rich-text * {
+  max-width: 100%;
+  box-sizing: border-box;
+}

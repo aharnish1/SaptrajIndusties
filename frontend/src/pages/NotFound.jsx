@@ -73,9 +73,7 @@ const NotFound = () => {
             <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
               {[
                 { label: 'Services', link: '/services' },
-                { label: 'Products', link: '/products' },
                 { label: 'Projects', link: '/projects' },
-                { label: 'Gallery', link: '/gallery' },
                 { label: 'About Us', link: '/about-us' },
                 { label: 'Infrastructure', link: '/infrastructure' },
                 { label: 'Careers', link: '/careers' },

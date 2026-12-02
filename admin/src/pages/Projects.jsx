@@ -25,13 +25,10 @@ const Projects = () => {
   const [formData, setFormData] = useState({
     title: '',
     category: '',
-    client: '',
     description: '',
-    technologies: [],
-    location: '',
-    completionDate: '',
     status: 'Active',
-    featured: false
+    featured: false,
+    metadata: []
   });
 
   const fetchProjects = useCallback(async () => {
@@ -77,33 +74,27 @@ const Projects = () => {
   const handleAddProject = async (imageFile = null) => {
     try {
       setError(null);
-      if (!formData.title || !formData.category || !formData.client) {
-        setError('Title, category, and client are required');
+      if (!formData.title || !formData.category) {
+        setError('Title and category are required');
         return;
       }
       await projectsAPI.create({
         title: formData.title,
         category: formData.category,
-        client: formData.client,
         description: formData.description || '',
-        technologies: formData.technologies || [],
-        location: formData.location || '',
-        completionDate: formData.completionDate || '',
         status: formData.status || 'Active',
-        featured: formData.featured || false
+        featured: formData.featured || false,
+        metadata: Array.isArray(formData.metadata) ? formData.metadata : []
       }, imageFile);
       await fetchProjects();
       setShowAddModal(false);
       setFormData({
         title: '',
         category: '',
-        client: '',
         description: '',
-        technologies: [],
-        location: '',
-        completionDate: '',
         status: 'Active',
-        featured: false
+        featured: false,
+        metadata: []
       });
     } catch (err) {
       setError(err?.response?.data?.message || 'Failed to add project');
@@ -116,7 +107,10 @@ const Projects = () => {
       if (!selectedProject) return;
       await projectsAPI.update(
         selectedProject._id || selectedProject.id,
-        formData,
+        {
+          ...formData,
+          metadata: Array.isArray(formData.metadata) ? formData.metadata : []
+        },
         imageFile
       );
       await fetchProjects();
@@ -125,13 +119,10 @@ const Projects = () => {
       setFormData({
         title: '',
         category: '',
-        client: '',
         description: '',
-        technologies: [],
-        location: '',
-        completionDate: '',
         status: 'Active',
-        featured: false
+        featured: false,
+        metadata: []
       });
     } catch (err) {
       setError(err?.response?.data?.message || 'Failed to update project');
@@ -156,13 +147,10 @@ const Projects = () => {
     setFormData({
       title: project.title || '',
       category: project.category || '',
-      client: project.client || '',
       description: project.description || '',
-      technologies: project.technologies || [],
-      location: project.location || '',
-      completionDate: project.completionDate || '',
       status: project.status || 'Active',
-      featured: project.featured || false
+      featured: project.featured || false,
+      metadata: Array.isArray(project.metadata) ? project.metadata : []
     });
     setShowEditModal(true);
   };
@@ -254,7 +242,6 @@ const Projects = () => {
           <thead>
             <tr className="bg-gunmetal-gray border-b border-[#333] text-gray-400 text-sm uppercase tracking-wider">
               <th className="p-4">Title</th>
-              <th className="p-4">Client</th>
               <th className="p-4">Category</th>
               <th className="p-4">Status</th>
               <th className="p-4">Featured</th>
@@ -269,7 +256,6 @@ const Projects = () => {
                   className="border-b border-[#333] hover:bg-[#111] transition-colors"
                 >
                   <td className="p-4 text-white font-medium">{project.title}</td>
-                  <td className="p-4 text-gray-400">{project.client}</td>
                   <td className="p-4 text-gray-400">{project.category}</td>
                   <td className="p-4">
                     <span className={`px-2 py-1 text-xs rounded border ${getStatusColor(project.status)}`}>
@@ -309,13 +295,10 @@ const Projects = () => {
           setFormData({
             title: '',
             category: '',
-            client: '',
             description: '',
-            technologies: [],
-            location: '',
-            completionDate: '',
             status: 'Active',
-            featured: false
+            featured: false,
+            metadata: []
           });
         }}
         title="Add New Project"
@@ -332,13 +315,10 @@ const Projects = () => {
           setFormData({
             title: '',
             category: '',
-            client: '',
             description: '',
-            technologies: [],
-            location: '',
-            completionDate: '',
             status: 'Active',
-            featured: false
+            featured: false,
+            metadata: []
           });
         }}
         title="Edit Project"

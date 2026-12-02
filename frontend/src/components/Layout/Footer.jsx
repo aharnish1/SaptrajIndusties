@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { MapPin, Phone, Mail } from 'lucide-react';
-import { FaFacebook, FaInstagram, FaLinkedin } from 'react-icons/fa';
+import { FaLinkedin, FaWhatsapp, FaPhone } from "react-icons/fa";
 import axios from 'axios';
 import logo from '../../assets/logo.png';
 
@@ -57,15 +57,18 @@ const Footer = () => {
               Precision Engineered Steel Manufacturing Solutions. ISO 9001:2015 Certified enterprise providing world-class fabrication services.
             </p>
             <div className="flex gap-3 sm:gap-4">
-              <a href="#" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-metal-dark flex items-center justify-center text-text-muted hover:text-accent-primary hover:bg-metal-medium transition-colors border border-border-subtle box-glow-hover">
-                <FaFacebook size={16} />
-              </a>
-              <a href="#" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-metal-dark flex items-center justify-center text-text-muted hover:text-accent-primary hover:bg-metal-medium transition-colors border border-border-subtle box-glow-hover">
-                <FaInstagram size={16} />
-              </a>
-              <a href="#" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-metal-dark flex items-center justify-center text-text-muted hover:text-accent-primary hover:bg-metal-medium transition-colors border border-border-subtle box-glow-hover">
-                <FaLinkedin size={16} />
-              </a>
+              <a href="https://linkedin.com/in/milind-patil-a80155334" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-metal-dark flex items-center justify-center text-text-muted hover:text-accent-primary hover:bg-metal-medium transition-colors border border-border-subtle box-glow-hover">
+  <FaLinkedin size={16} />
+</a>
+
+<a href="https://wa.me/+917588735608" target="_blank" rel="noopener noreferrer" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-metal-dark flex items-center justify-center text-text-muted hover:text-accent-primary hover:bg-metal-medium transition-colors border border-border-subtle box-glow-hover">
+  <FaWhatsapp size={16} />
+</a>
+
+<a href="tel:+917588735608/ 9130823534" className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-metal-dark flex items-center justify-center text-text-muted hover:text-accent-primary hover:bg-metal-medium transition-colors border border-border-subtle box-glow-hover">
+  <FaPhone size={16} />
+</a>
+              
             </div>
           </div>
 
@@ -80,9 +83,7 @@ const Footer = () => {
                 { name: 'Home', path: '/' },
                 { name: 'About Us', path: '/about-us' },
                 { name: 'Services', path: '/services' },
-                { name: 'Products', path: '/products' },
                 { name: 'Projects', path: '/projects' },
-
                 { name: 'Careers', path: '/careers' },
                 { name: 'Contact Us', path: '/contact' }
               ].map((link) => (
@@ -104,14 +105,10 @@ const Footer = () => {
             </h3>
             <ul className="space-y-2 sm:space-y-3">
               {[
-                { name: 'CNC Laser Cutting', path: '/services' },
-                { name: 'CNC Bending', path: '/services' },
-                { name: 'MIG & Arc Welding', path: '/services' },
-                { name: 'Structural Fabrication', path: '/services' },
-                { name: 'Sheet Metal Assemblies', path: '/services' },
-                { name: 'Electric Panels', path: '/services' },
-                { name: 'Industrial Painting', path: '/services/industrial-painting-services' },
-                { name: 'Metal Surface Treatment', path: '/services/metal-surface-treatment' }
+                { name: 'CNC Laser Cutting', path: '/services/cnc-laser-cutting' },
+                { name: 'CNC Bending', path: '/services/cnc-bending' },
+                { name: 'Fabrication', path: '/services/fabrication' },
+                { name: 'Painting & Shot Blasting', path: '/services/painting-shot-blasting' }
               ].map((service) => (
                 <li key={service.name}>
                   <Link to={service.path} className="text-text-muted hover:text-accent-primary transition-colors text-xs sm:text-sm flex items-center gap-2 font-body">

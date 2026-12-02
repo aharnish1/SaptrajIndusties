@@ -100,7 +100,6 @@ const TermsOfService = () => {
                 <li>• Tolerance limits: ±0.1mm for precision components</li>
                 <li>• Material specifications: Customer-provided or industry standard</li>
                 <li>• Testing and inspection: As per international standards</li>
-                <li>• Warranty: 12 months against manufacturing defects</li>
                 <li>• Liability limited to manufacturing defects only</li>
               </ul>
             </motion.div>
@@ -121,7 +120,6 @@ const TermsOfService = () => {
               <li>• Credit facilities available for approved clients</li>
               <li>• International payments: Wire transfer, LC at sight</li>
               <li>• GST and other taxes as applicable</li>
-              <li>• Late payment interest: 18% per annum</li>
               <li>• Dispute resolution: As per Indian legal framework</li>
             </ul>
           </motion.div>

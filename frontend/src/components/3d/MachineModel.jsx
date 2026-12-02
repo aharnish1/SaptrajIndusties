@@ -63,36 +63,12 @@ const MachineModel = memo(
               roughness: 0.15,
             };
 
-          case 'mig-arc-welding':
+          case 'fabrication':
             return {
               metalColor: '#111111',
               emissiveColor: '#FF6B35',
               metalness: 0.7,
               roughness: 0.3,
-            };
-
-          case 'structural-fabrication':
-            return {
-              metalColor: '#202020',
-              emissiveColor: '#FFD000',
-              metalness: 0.8,
-              roughness: 0.25,
-            };
-
-          case 'sheet-metal-fabrication':
-            return {
-              metalColor: '#2c2c2c',
-              emissiveColor: '#FFD000',
-              metalness: 0.75,
-              roughness: 0.3,
-            };
-
-          case 'electric-panel-fabrication':
-            return {
-              metalColor: '#101010',
-              emissiveColor: '#FFD000',
-              metalness: 0.65,
-              roughness: 0.35,
             };
 
           default:

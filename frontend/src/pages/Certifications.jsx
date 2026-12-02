@@ -3,7 +3,7 @@ import { motion } from 'framer-motion';
 import { Award, Shield, CheckCircle, FileText, Star, Users } from 'lucide-react';
 import Button from '../components/UI/Button';
 import { Download } from "lucide-react";
-import certificateImage from '../assets/certificates/certificateImage.jpeg';
+import certificateImage from '../assets/certificates/certificateImage.jpg';
 
 const Certifications = () => {
   const certifications = [
@@ -16,51 +16,6 @@ const Certifications = () => {
       category: 'Quality Management',
       image: 'iso-9001',
       featured: true
-    },
-    {
-      id: 2,
-      title: 'MSME Registration',
-      issuer: 'Ministry of Micro, Small and Medium Enterprises',
-      description: 'Government recognition as a certified micro and small-scale manufacturing enterprise.',
-      date: 'Permanent',
-      category: 'Business Registration',
-      image: 'msme'
-    },
-    {
-      id: 3,
-      title: 'GST Certification',
-      issuer: 'Goods and Services Tax Council',
-      description: 'Certified for GST compliance and tax regulations in manufacturing and services.',
-      date: 'Annual Renewal',
-      category: 'Tax Compliance',
-      image: 'gst'
-    },
-    {
-      id: 4,
-      title: 'Factory License',
-      issuer: 'Directorate of Industrial Safety and Health',
-      description: 'Compliance with industrial safety regulations and manufacturing facility standards.',
-      date: 'Valid until 2027',
-      category: 'Safety Compliance',
-      image: 'factory'
-    },
-    {
-      id: 5,
-      title: 'Pollution Control Certificate',
-      issuer: 'Maharashtra Pollution Control Board',
-      description: 'Environmental compliance for manufacturing processes and waste management.',
-      date: 'Annual Renewal',
-      category: 'Environmental',
-      image: 'pollution'
-    },
-    {
-      id: 6,
-      title: 'Trade License',
-      issuer: 'Pune Municipal Corporation',
-      description: 'Authorized for manufacturing and fabrication business operations in Pune region.',
-      date: 'Annual Renewal',
-      category: 'Business License',
-      image: 'trade'
     }
   ];
 
@@ -91,7 +46,7 @@ const Certifications = () => {
     { number: '99.8%', label: 'Quality Compliance Rate' },
     { number: '0', label: 'Safety Incidents' },
     { number: '150+', label: 'Satisfied Clients' },
-    { number: '5+', label: 'Years of Excellence' }
+    { number: '8+', label: 'Years of Excellence' }
   ];
 
   return (
@@ -230,46 +185,6 @@ const Certifications = () => {
         </div>
       </section>
 
-      {/* All Certifications Grid */}
-      <section className="py-20 bg-gunmetal-gray">
-        <div className="container mx-auto px-6 md:px-12">
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-heading font-bold text-white mb-4">All Certifications</h2>
-            <p className="text-gray-400">Comprehensive compliance with industry standards and regulations</p>
-          </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {certifications.map((cert, index) => (
-              <motion.div
-                key={cert.id}
-                initial={{ opacity: 0, y: 50 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                className="bg-deep-black border border-[#333] rounded-lg overflow-hidden hover:border-industrial-yellow transition-all duration-300 group"
-              >
-                <div className="h-48 bg-gradient-to-br from-gunmetal-gray to-deep-black relative flex items-center justify-center">
-                  <div className="absolute inset-0 bg-industrial-yellow opacity-0 group-hover:opacity-10 transition-opacity"></div>
-                  <div className="text-center">
-                    <Award size={48} className="text-industrial-yellow mx-auto mb-3" />
-                    <span className="text-gray-600 font-mono text-xs">[Certificate: {cert.image}]</span>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <div className="flex items-center justify-between mb-3">
-                    <span className="px-3 py-1 bg-industrial-yellow/20 text-industrial-yellow text-xs font-bold rounded">
-                      {cert.category}
-                    </span>
-                    <span className="text-gray-500 text-xs">{cert.date}</span>
-                  </div>
-                  <h3 className="text-xl font-bold text-white mb-2">{cert.title}</h3>
-                  <p className="text-gray-400 text-sm mb-3">{cert.issuer}</p>
-                  <p className="text-gray-300 text-sm line-clamp-3">{cert.description}</p>
-                </div>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
 
       {/* Quality Standards */}
       <section className="py-20 bg-deep-black border-t border-[#333]">

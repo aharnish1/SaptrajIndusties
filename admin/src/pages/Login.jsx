@@ -232,20 +232,7 @@ const Login = () => {
             </button>
           </form>
 
-          {/* Demo Credentials */}
-          {!isLocked && (
-            <div className="mt-6 pt-6 border-t border-gunmetal-gray">
-              <div className="text-center text-gray-400 text-sm">
-                <div className="mb-2">Demo Credentials:</div>
-                <div className="font-mono">
-                  Username: <span className="text-industrial-yellow">admin</span>
-                </div>
-                <div className="font-mono">
-                  Password: <span className="text-industrial-yellow">admin123</span>
-                </div>
-              </div>
-            </div>
-          )}
+          
         </motion.div>
       </div>
     </div>

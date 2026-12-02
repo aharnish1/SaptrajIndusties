@@ -1,8 +1,7 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import ServiceCard from '../ServiceCard';
-import { Settings, Zap, Wrench, Package, Cpu, Factory,Paintbrush,
-  BrushCleaning } from 'lucide-react';
+import { Settings, Zap, Wrench, Paintbrush } from 'lucide-react';
 
 const services = [
   { 
@@ -10,7 +9,7 @@ const services = [
     icon: Zap, 
     title: 'CNC Laser Cutting', 
     description: 'Precision laser cutting with high-speed Bodor Fiber Laser machines for complex geometries.',
-    stats: ['±0.1mm Precision', '25mm Thickness', '35m/min Speed']
+    stats: ['Bed Size 6.5m*2.5m', '0.5mm to 40mm cutting thickness', '35m/min Speed']
   },
   { 
     id: 'cnc-bending',
@@ -20,47 +19,19 @@ const services = [
     stats: ['±0.5° Accuracy', '200 Ton Capacity', '4m Length']
   },
   { 
-    id: 'mig-arc-welding',
+    id: 'fabrication',
     icon: Wrench, 
-    title: 'MIG & Arc Welding', 
-    description: 'Expert welding by certified professionals for high-strength industrial assemblies.',
+    title: 'Fabrication', 
+    description: 'Expert industrial fabrication services by certified professionals for high-strength assemblies built through cutting, forming, welding, and assembly.',
     stats: ['AWS D1.1 Certified', '50mm Thickness', '100% Quality']
   },
   { 
-    id: 'structural-fabrication',
-    icon: Factory, 
-    title: 'Structural Fabrication', 
-    description: 'Heavy-duty structural steel fabrication for large scale industrial projects.',
-    stats: ['150mm Thickness', '600mm Beams', '500 Tons/Month']
-  },
-  { 
-    id: 'sheet-metal-fabrication',
-    icon: Package, 
-    title: 'Sheet Metal Fabrication', 
-    description: 'End-to-end sheet metal solutions from prototyping to mass production.',
-    stats: ['0.5mm - 8mm', '10,000+/Month', 'Complete Solutions']
-  },
-  { 
-    id: 'electric-panel-fabrication',
-    icon: Cpu, 
-    title: 'Electric Panel Fabrication', 
-    description: 'Custom engineered electric control panels built to exact specifications.',
-    stats: ['IEC/UL Compliant', 'Custom Design', 'Full Assembly']
-  },
-  {
-  id: 'industrial-painting-services',
-  icon: Paintbrush,
-  title: 'Industrial Painting Services',
-  description: 'Professional industrial painting and coating solutions for machinery, structures, and fabricated components.',
-  stats: ['Powder Coating', 'Anti-Corrosion', 'Surface Finishing']
- },
- {
-  id: 'metal-surface-treatment',
-  icon: Wrench,
-  title: 'Metal Surface Treatment',
-  description: 'Advanced surface preparation and treatment services for enhanced durability and finish quality.',
-  stats: ['Sand Blasting', 'Rust Protection', 'Chemical Treatment']
- }
+    id: 'painting-shot-blasting',
+    icon: Paintbrush, 
+    title: 'Painting & Shot Blasting', 
+    description: 'Professional industrial painting and shot blasting surface treatment solutions for machinery, structures, and fabricated components.',
+    stats: ['Powder Coating', 'Anti-Corrosion', 'Shot Blasting']
+  }
 ];
 
 const ServicesSection = () => {

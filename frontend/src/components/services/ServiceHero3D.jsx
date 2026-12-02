@@ -12,17 +12,17 @@ const ServiceHero3D = ({ service }) => {
       <div className="absolute inset-0 bg-gradient-to-r from-black via-black/70 to-transparent z-0" />
 
       {/* Main Container */}
-      <div className="container mx-auto md:px-12 relative z-20 h-full">
+      <div className="container mx-auto w-full px-5 sm:px-8 md:px-12 lg:px-16 relative z-20 h-full">
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center h-full">
 
           {/* LEFT SIDE - 3D MODEL */}
-          <div className="relative h-[100px] lg:h-[650px] rounded-xl overflow-hidden border border-[#333] shadow-2xl">
+          <div className="relative w-full h-full object-cover ">
 
             <img
               src={service.heroImage}
               alt={service.title}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover rounded-xl"
             />
 
             <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
@@ -86,7 +86,7 @@ const ServiceHero3D = ({ service }) => {
                 transition={{ delay: 0.6 }}
                 className="space-y-4 mb-10"
               >
-                {service?.features?.slice(0, 4).map((feature, index) => (
+                {service?.feature?.slice(0, 4).map((feature, index) => (
                   <div
                     key={index}
                     className="flex items-center gap-3 text-gray-300"

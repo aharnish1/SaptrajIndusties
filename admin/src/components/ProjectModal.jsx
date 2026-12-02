@@ -1,5 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { X, Upload, Image as ImageIcon } from 'lucide-react';
+import { X, Upload, Image as ImageIcon, Plus } from 'lucide-react';
+
+const PROJECT_CATEGORIES = [
+  'Automation',
+  'Car Parking',
+  'Earth moving & Construction',
+  'Electrical Transformer',
+  'Packaging & Special Purpose Machines (SPM)',
+  'General Heavy Engineering & Industrial Manufacturing',
+  'Mining Sector'
+];
 
 const ProjectModal = ({ 
   isOpen, 
@@ -12,11 +22,7 @@ const ProjectModal = ({
 }) => {
   const titleInputRef = useRef(null);
   const categoryInputRef = useRef(null);
-  const clientInputRef = useRef(null);
   const descriptionInputRef = useRef(null);
-  const technologiesInputRef = useRef(null);
-  const locationInputRef = useRef(null);
-  const completionDateInputRef = useRef(null);
   const statusSelectRef = useRef(null);
   const featuredCheckboxRef = useRef(null);
   const fileInputRef = useRef(null);
@@ -107,38 +113,10 @@ const ProjectModal = ({
     }));
   };
 
-  const handleClientChange = (e) => {
-    setFormData(prev => ({
-      ...prev,
-      client: e.target.value
-    }));
-  };
-
   const handleDescriptionChange = (e) => {
     setFormData(prev => ({
       ...prev,
       description: e.target.value
-    }));
-  };
-
-  const handleTechnologiesChange = (e) => {
-    setFormData(prev => ({
-      ...prev,
-      technologies: e.target.value.split(',').map(tech => tech.trim()).filter(tech => tech)
-    }));
-  };
-
-  const handleLocationChange = (e) => {
-    setFormData(prev => ({
-      ...prev,
-      location: e.target.value
-    }));
-  };
-
-  const handleCompletionDateChange = (e) => {
-    setFormData(prev => ({
-      ...prev,
-      completionDate: e.target.value
     }));
   };
 
@@ -154,6 +132,44 @@ const ProjectModal = ({
       ...prev,
       featured: e.target.checked
     }));
+  };
+
+  const handleMetadataChange = (index, field, value) => {
+    setFormData(prev => ({
+      ...prev,
+      metadata: (Array.isArray(prev.metadata) ? [...prev.metadata] : []).map((item, i) =>
+        i === index ? { ...item, [field]: value } : item
+      )
+    }));
+  };
+
+  const addMetadataItem = () => {
+    setFormData(prev => ({
+      ...prev,
+      metadata: [
+        ...(Array.isArray(prev.metadata) ? prev.metadata : []),
+        { type: 'text', heading: '', content: '', image: '', caption: '', url: '', label: '', description: '' }
+      ]
+    }));
+  };
+
+  const removeMetadataItem = (index) => {
+    setFormData(prev => ({
+      ...prev,
+      metadata: (Array.isArray(prev.metadata) ? prev.metadata : []).filter((_, i) => i !== index)
+    }));
+  };
+
+  const moveMetadataItem = (index, direction) => {
+    setFormData(prev => {
+      const items = Array.isArray(prev.metadata) ? [...prev.metadata] : [];
+      const target = index + direction;
+      if (target < 0 || target >= items.length) return prev;
+      const newItems = [...items];
+      const [item] = newItems.splice(index, 1);
+      newItems.splice(target, 0, item);
+      return { ...prev, metadata: newItems };
+    });
   };
 
   return (
@@ -179,8 +195,7 @@ const ProjectModal = ({
             </label>
 
             <div className="space-y-3">
-              {/* Image Upload Area */}
-              <div className="border-2 border-dashed border-[#333] rounded-lg p-4 hover:border-industrial-yellow/50 transition-colors">
+              {/* Image Upload Area */}              <div className="border-2 border-dashed border-[#333] rounded-lg p-4 hover:border-industrial-yellow/50 transition-colors">
                 <input
                   ref={fileInputRef}
                   type="file"
@@ -261,29 +276,22 @@ const ProjectModal = ({
               Category
             </label>
 
-            <input
+            <select
               ref={categoryInputRef}
-              type="text"
               value={formData.category}
               onChange={handleCategoryChange}
               className="w-full px-4 py-2 bg-gunmetal-gray border border-[#333] rounded text-white focus:border-industrial-yellow focus:outline-none"
               placeholder="Enter category"
-            />
-          </div>
-
-          <div>
-            <label className="block text-gray-400 text-sm mb-2">
-              Client
-            </label>
-
-            <input
-              ref={clientInputRef}
-              type="text"
-              value={formData.client}
-              onChange={handleClientChange}
-              className="w-full px-4 py-2 bg-gunmetal-gray border border-[#333] rounded text-white focus:border-industrial-yellow focus:outline-none"
-              placeholder="Enter client name"
-            />
+            >
+              <option value="" disabled hidden>
+                Select a category
+              </option>
+              {PROJECT_CATEGORIES.map((cat) => (
+                <option key={cat} value={cat}>
+                  {cat}
+                </option>
+              ))}
+            </select>
           </div>
 
           <div>
@@ -298,50 +306,6 @@ const ProjectModal = ({
               onChange={handleDescriptionChange}
               className="w-full px-4 py-2 bg-gunmetal-gray border border-[#333] rounded text-white focus:border-industrial-yellow focus:outline-none"
               placeholder="Enter project description"
-            />
-          </div>
-
-          <div>
-            <label className="block text-gray-400 text-sm mb-2">
-              Technologies (comma-separated)
-            </label>
-
-            <input
-              ref={technologiesInputRef}
-              type="text"
-              value={formData.technologies.join(', ')}
-              onChange={handleTechnologiesChange}
-              className="w-full px-4 py-2 bg-gunmetal-gray border border-[#333] rounded text-white focus:border-industrial-yellow focus:outline-none"
-              placeholder="React, Node.js, MongoDB"
-            />
-          </div>
-
-          <div>
-            <label className="block text-gray-400 text-sm mb-2">
-              Location
-            </label>
-
-            <input
-              ref={locationInputRef}
-              type="text"
-              value={formData.location}
-              onChange={handleLocationChange}
-              className="w-full px-4 py-2 bg-gunmetal-gray border border-[#333] rounded text-white focus:border-industrial-yellow focus:outline-none"
-              placeholder="Enter project location"
-            />
-          </div>
-
-          <div>
-            <label className="block text-gray-400 text-sm mb-2">
-              Completion Date
-            </label>
-
-            <input
-              ref={completionDateInputRef}
-              type="date"
-              value={formData.completionDate || ''}
-              onChange={handleCompletionDateChange}
-              className="w-full px-4 py-2 bg-gunmetal-gray border border-[#333] rounded text-white focus:border-industrial-yellow focus:outline-none"
             />
           </div>
 
@@ -375,6 +339,7 @@ const ProjectModal = ({
               Featured Project
             </label>
           </div>
+
         </form>
 
         <div className="flex justify-end gap-4 p-6 border-t border-[#333] flex-shrink-0 bg-[#0A0A0A]">

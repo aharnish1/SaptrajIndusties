@@ -6,9 +6,8 @@ const processes = [
   { step: '02', title: 'Laser Cutting', desc: 'High-speed fiber laser cutting ensuring dimensional accuracy.' },
   { step: '03', title: 'CNC Bending', desc: 'Precision forming and bending with computer numeric control.' },
   { step: '04', title: 'Fabrication', desc: 'Expert assembly and structuring of cut and bent components.' },
-  { step: '05', title: 'Welding', desc: 'MIG & Arc welding by certified operators for structural integrity.' },
-  { step: '06', title: 'Quality Inspection', desc: 'Rigorous quality checks using calibrated instruments (ISO 9001:2015).' },
-  { step: '07', title: 'Final Delivery', desc: 'Secure packaging and dispatch to the client location.' }
+  { step: '05', title: 'Quality Inspection', desc: 'Rigorous quality checks using calibrated instruments (ISO 9001:2015).' },
+  { step: '06', title: 'Final Delivery', desc: 'Secure packaging and dispatch to the client location.' }
 ];
 
 const ProcessTimeline = () => {

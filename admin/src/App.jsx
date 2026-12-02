@@ -15,7 +15,6 @@ import ProtectedRoute from './components/ProtectedRoute';
 
 import Login from './pages/Login';
 import Dashboard from './pages/Dashboard';
-import Products from './pages/Products';
 import Projects from './pages/Projects';
 import Inquiries from './pages/Inquiries';
 import Careers from './pages/Careers';
@@ -67,7 +66,6 @@ function App() {
 
               {/* CHILD ROUTES */}
               <Route path="dashboard" element={<Dashboard />} />
-              <Route path="products" element={<Products />} />
               <Route path="projects" element={<Projects />} />
               <Route path="inquiries" element={<Inquiries />} />
               <Route path="careers" element={<Careers />} />

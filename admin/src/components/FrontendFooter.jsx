@@ -57,7 +57,7 @@ const FrontendFooter = () => {
             <div className="space-y-2">
               <a href="#" className="text-industrial-yellow hover:text-white transition-colors">Admin Panel</a>
               <a href="#" className="text-industrial-yellow hover:text-white transition-colors">Services</a>
-              <a href="#" className="text-industrial-yellow hover:text-white transition-colors">Products</a>
+              <a href="#" className="text-industrial-yellow hover:text-white transition-colors">Projects</a>
             </div>
           </div>
         </div>

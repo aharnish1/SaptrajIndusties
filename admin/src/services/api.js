@@ -162,7 +162,6 @@ export const projectsAPI = {
         formData = new FormData();
         formData.append('title', data.title);
         formData.append('category', data.category);
-        formData.append('client', data.client);
         if (data.description) formData.append('description', data.description);
         if (data.technologies) formData.append('technologies', JSON.stringify(data.technologies));
         if (data.location) formData.append('location', data.location);
@@ -170,6 +169,7 @@ export const projectsAPI = {
         if (data.status) formData.append('status', data.status);
         if (data.featured !== undefined) formData.append('featured', data.featured);
         if (data.images) formData.append('images', JSON.stringify(data.images));
+        if (data.metadata) formData.append('metadata', JSON.stringify(data.metadata));
         formData.append('image', imageFile);
         
         const response = await API.post('/projects', formData, {
@@ -196,7 +196,6 @@ export const projectsAPI = {
         formData = new FormData();
         formData.append('title', data.title);
         formData.append('category', data.category);
-        formData.append('client', data.client);
         if (data.description) formData.append('description', data.description);
         if (data.technologies) formData.append('technologies', JSON.stringify(data.technologies));
         if (data.location) formData.append('location', data.location);
@@ -204,6 +203,7 @@ export const projectsAPI = {
         if (data.status) formData.append('status', data.status);
         if (data.featured !== undefined) formData.append('featured', data.featured);
         if (data.images) formData.append('images', JSON.stringify(data.images));
+        if (data.metadata) formData.append('metadata', JSON.stringify(data.metadata));
         formData.append('image', imageFile);
         
         const response = await API.put(`/projects/${id}`, formData, {

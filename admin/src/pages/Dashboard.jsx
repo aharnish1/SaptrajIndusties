@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import {
-  Package,
   Folders,
   MessageSquare,
   TrendingUp,
@@ -15,7 +14,6 @@ const Dashboard = () => {
   const navigate = useNavigate();
 
   const [stats, setStats] = useState({
-    products: { total: 0, active: 0 },
     projects: { total: 0, completed: 0, inProgress: 0 },
     inquiries: { total: 0, new: 0, thisMonth: 0 },
   });
@@ -35,7 +33,6 @@ const Dashboard = () => {
 
       setStats(
         dashboardStats || {
-          products: { total: 0, active: 0 },
           projects: { total: 0, completed: 0 },
           inquiries: { total: 0, new: 0, thisMonth: 0 },
         }
@@ -49,35 +46,35 @@ const Dashboard = () => {
         : [];
 
       // Demo fallback
-      const demoInquiries = [
-        {
-          id: 1,
-          name: 'ABC Manufacturing',
-          company: 'ABC Manufacturing Ltd',
-          message: 'Interested in industrial automation solutions',
-          date: '2024-05-09',
-          status: 'new',
-        },
-        {
-          id: 2,
-          name: 'XYZ Corporation',
-          company: 'XYZ Corp',
-          message: 'Request for quote on CNC machines',
-          date: '2024-05-08',
-          status: 'in progress',
-        },
-        {
-          id: 3,
-          name: 'Tech Solutions',
-          company: 'Tech Solutions Inc',
-          message: 'Inquiry about custom software development',
-          date: '2024-05-07',
-          status: 'completed',
-        },
-      ];
+      // const demoInquiries = [
+      //   {
+      //     id: 1,
+      //     name: 'ABC Manufacturing',
+      //     company: 'ABC Manufacturing Ltd',
+      //     message: 'Interested in industrial automation solutions',
+      //     date: '2024-05-09',
+      //     status: 'new',
+      //   },
+      //   {
+      //     id: 2,
+      //     name: 'XYZ Corporation',
+      //     company: 'XYZ Corp',
+      //     message: 'Request for quote on CNC machines',
+      //     date: '2024-05-08',
+      //     status: 'in progress',
+      //   },
+      //   {
+      //     id: 3,
+      //     name: 'Tech Solutions',
+      //     company: 'Tech Solutions Inc',
+      //     message: 'Inquiry about custom software development',
+      //     date: '2024-05-07',
+      //     status: 'completed',
+      //   },
+      // ];
 
       const finalInquiries =
-        inquiriesData.length > 0 ? inquiriesData : demoInquiries;
+        inquiriesData.length > 0 ? inquiriesData : [];
 
       setRecentInquiries(finalInquiries.slice(0, 5));
     } catch (err) {
@@ -125,16 +122,6 @@ const Dashboard = () => {
   };
 
   const statCards = [
-    {
-      title: 'Total Products',
-      value: stats?.products?.total || 0,
-      icon: Package,
-      trend: stats?.products?.growth || 0,
-      trendPrefix: stats?.products?.growth >= 0 ? '+' : '',
-      subtitle: `${stats?.products?.active || 0} Active`,
-      path: '/products',
-      clickable: true,
-    },
     {
       title: 'Total Projects',
       value: stats?.projects?.total || 0,

@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link, useLocation } from 'react-router-dom';
-import { LayoutDashboard, Package, Folders, MessageSquare, Briefcase, Users, Settings, LogOut, UserPlus, X } from 'lucide-react';
+import { LayoutDashboard, Folders, MessageSquare, Briefcase, Users, Settings, LogOut, UserPlus, X } from 'lucide-react';
 import logo from '../../assets/logo.png';
 import { useAuth } from '../../contexts/AuthContext';
 
@@ -15,7 +15,6 @@ const Sidebar = ({ isOpen = false, onClose }) => {
 
   const links = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
-    { name: 'Products', path: '/products', icon: Package },
     { name: 'Projects', path: '/projects', icon: Folders },
     { name: 'Inquiries', path: '/inquiries', icon: MessageSquare },
     { name: 'Careers', path: '/careers', icon: Briefcase },

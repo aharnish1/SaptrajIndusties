@@ -1,5 +1,65 @@
 const Project = require('../models/Project');
+const mongoose = require('mongoose');
 const { deleteOldImage } = require('../config/multer');
+
+// ============================================
+// NORMALIZE PROJECT METADATA
+// ============================================
+// Metadata is entirely optional. Accepts an array (or a JSON string
+// coming from multipart form data) and returns a clean array of content
+// items, discarding empty ones.
+const normalizeMetadata = (metadata) => {
+  let items = [];
+
+  if (Array.isArray(metadata)) {
+    items = metadata;
+  } else if (typeof metadata === 'string') {
+    try {
+      const parsed = JSON.parse(metadata);
+      if (Array.isArray(parsed)) {
+        items = parsed;
+      }
+    } catch (error) {
+      items = [];
+    }
+  }
+
+  const cleaned = [];
+
+  for (const item of items) {
+    const type =
+      item && (item.type === 'image' || item.type === 'link')
+        ? item.type
+        : 'text';
+
+    const record = {
+      type,
+      heading: (item && item.heading) || '',
+      content: (item && item.content) || '',
+      image: (item && item.image) || '',
+      caption: (item && item.caption) || '',
+      url: (item && item.url) || '',
+      label: (item && item.label) || '',
+      description: (item && item.description) || ''
+    };
+
+    let hasContent = false;
+
+    if (type === 'text') {
+      hasContent = Boolean((record.heading || '').toString().trim()) || Boolean((record.content || '').toString().trim());
+    } else if (type === 'image') {
+      hasContent = Boolean((record.image || '').toString().trim()) || Boolean((record.caption || '').toString().trim());
+    } else if (type === 'link') {
+      hasContent = Boolean((record.url || '').toString().trim()) || Boolean((record.label || '').toString().trim());
+    }
+
+    if (hasContent) {
+      cleaned.push(record);
+    }
+  }
+
+  return cleaned;
+};
 
 // ============================================
 // GET ALL PROJECTS
@@ -119,7 +179,10 @@ const getProjects = async (req, res) => {
     // ============================================
     res.status(200).json({
       success: true,
-      data: projects,
+      data: projects.map((project) => ({
+        ...project.toObject(),
+        metadata: project.metadata || []
+      })),
       count: projects.length,
       total,
       page: pageNumber,
@@ -153,6 +216,18 @@ const getProjectById = async (
 ) => {
   try {
 
+    if (
+      !mongoose.Types.ObjectId.isValid(
+        req.params.id
+      )
+    ) {
+      return res.status(404).json({
+        success: false,
+        message:
+          'Project not found'
+      });
+    }
+
     const project =
       await Project.findById(
         req.params.id
@@ -168,7 +243,11 @@ const getProjectById = async (
 
     res.status(200).json({
       success: true,
-      data: project
+      data: {
+        ...project.toObject(),
+        metadata:
+          project.metadata || []
+      }
     });
 
   } catch (error) {
@@ -201,7 +280,8 @@ const createProject = async (
       completionDate,
       images,
       status,
-      featured
+      featured,
+      metadata
     } = req.body;
 
     let imagePath = '';
@@ -212,13 +292,12 @@ const createProject = async (
 
     if (
       !title ||
-      !category ||
-      !client
+      !category
     ) {
       return res.status(400).json({
         success: false,
         message:
-          'Title, category, and client are required'
+          'Title and category are required'
       });
     }
 
@@ -261,7 +340,12 @@ const createProject = async (
           status || 'Active',
 
         featured:
-          featured || false
+          featured || false,
+
+        metadata:
+          normalizeMetadata(
+            metadata
+          )
       });
 
     const savedProject =
@@ -304,7 +388,8 @@ const updateProject = async (
       completionDate,
       images,
       status,
-      featured
+      featured,
+      metadata
     } = req.body;
 
     const currentProject =
@@ -367,7 +452,12 @@ const updateProject = async (
           images,
           image: imagePath,
           status,
-          featured
+          featured,
+
+          metadata:
+            normalizeMetadata(
+              metadata
+            )
         },
         {
           new: true,

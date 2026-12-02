@@ -1,6 +1,5 @@
 import React from 'react';
 import InfrastructureCarousel from '../components/InfrastructureCarousel';
-import TeamSection from '../components/TeamSection';
 import PlantLayout from '../components/infrastructure/PlantLayout';
 import laserCutting1 from '../assets/infrastructurePhotoes/laserCutting1.jpeg';
 import laserCutting2 from '../assets/infrastructurePhotoes/laserCutting2.jpeg';
@@ -289,57 +288,7 @@ const Infrastructure = () => {
 
   ];
 
-  // Team members data
-  const teamMembers = [
-    {
-      id: 1,
-      name: 'Rajesh Kumar',
-      designation: 'Managing Director',
-      bio: '15+ years of experience in metal fabrication and industrial manufacturing. Pioneered precision laser cutting technology in the region.',
-      image: myphoto,
-
-    },
-    {
-      id: 2,
-      name: 'Amit Sharma',
-      designation: 'Operations Manager',
-      bio: 'Expert in CNC operations, production planning, and quality control systems. Ensures efficient workflow across all manufacturing stages.',
-      image: myphoto,
-
-    },
-    {
-      id: 3,
-      name: 'Priya Patel',
-      designation: 'Production Head',
-      bio: 'Specialized in laser cutting, CNC programming, and production optimization. Leads manufacturing excellence with innovative approaches.',
-      image: myphoto,
-
-    },
-    {
-      id: 4,
-      name: 'Vikram Singh',
-      designation: 'Quality Control Manager',
-      bio: 'Certified quality assurance professional with expertise in ISO standards and precision measurement tools.',
-      image: myphoto,
-
-    },
-    {
-      id: 5,
-      name: 'Neha Deshmukh',
-      designation: 'Technical Supervisor',
-      bio: 'Skilled technician with deep knowledge of laser systems, maintenance procedures, and safety protocols.',
-      image: myphoto,
-
-    },
-    {
-      id: 6,
-      name: 'Rajesh Kumar',
-      designation: 'Technical Supervisor',
-      bio: 'Skilled technician with deep knowledge of laser systems, maintenance procedures, and safety protocols.',
-      image: myphoto,
-
-    }
-  ];
+ 
 
   // Facility data for interactive plant layout
   const facilityData = [
@@ -617,7 +566,7 @@ const Infrastructure = () => {
     <div className="w-full">
       {/* Hero Section */}
       <div
-        className="relative py-40 border-b border-[#333] bg-cover bg-center"
+        className="relative py-20 sm:py-28 md:py-40 border-b border-border-subtle bg-cover bg-center"
         style={{
           backgroundImage: `url(${aboutBg})`,
         }}
@@ -656,9 +605,6 @@ const Infrastructure = () => {
 
       {/* Interactive Plant Layout Section */}
       <PlantLayout facilities={facilityData} />
-
-      {/* Leadership Team Section */}
-      <TeamSection teamMembers={teamMembers} />
     </div>
   );
 };

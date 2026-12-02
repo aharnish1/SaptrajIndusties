@@ -1,6 +1,7 @@
 const Project = require('../models/Project');
 const mongoose = require('mongoose');
 const { deleteOldImage } = require('../config/multer');
+const { saveUploadedImage } = require('../config/cloudinary');
 
 // ============================================
 // NORMALIZE PROJECT METADATA
@@ -287,7 +288,7 @@ const createProject = async (
     let imagePath = '';
 
     if (req.file) {
-      imagePath = `uploads/projects/${req.file.filename}`;
+      imagePath = await saveUploadedImage(req.file, 'projects');
     }
 
     if (
@@ -418,7 +419,7 @@ const updateProject = async (
         );
       }
 
-      imagePath = `uploads/projects/${req.file.filename}`;
+      imagePath = await saveUploadedImage(req.file, 'projects');
     }
 
     const updatedProject =

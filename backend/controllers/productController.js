@@ -1,5 +1,6 @@
 const Product = require('../models/Product');
 const { deleteOldImage } = require('../config/multer');
+const { saveUploadedImage } = require('../config/cloudinary');
 
 // Get all products
 const getProducts = async (req, res) => {
@@ -72,10 +73,10 @@ const createProduct = async (req, res) => {
   try {
     const { name, category, description, specifications, images, status } = req.body;
     
-    // Handle image upload
+    // Handle image upload (permanent URL when Cloudinary configured; else local)
     let imagePath = '';
     if (req.file) {
-      imagePath = `uploads/products/${req.file.filename}`;
+      imagePath = await saveUploadedImage(req.file, 'products');
     }
 
     if (!name || !category) {
@@ -128,11 +129,11 @@ const updateProduct = async (req, res) => {
     // Handle image upload
     let imagePath = currentProduct.image; // Keep existing image by default
     if (req.file) {
-      // Delete old image if it exists
+      // Delete old local image if it exists (no-op for permanent URLs)
       if (currentProduct.image) {
         await deleteOldImage(currentProduct.image);
       }
-      imagePath = `uploads/products/${req.file.filename}`;
+      imagePath = await saveUploadedImage(req.file, 'products');
     }
 
     const updatedProduct = await Product.findByIdAndUpdate(

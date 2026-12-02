@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import Card from '../components/UI/Card';
 import { productsAPI } from '../services/api';
+import { resolveImageUrl } from '../utils/imageUrl';
 import aboutBg from "../assets/aboutBg.jpeg";
 
 const Products = () => {
@@ -229,11 +230,12 @@ const Products = () => {
                   {/* Image */}
                   <div className="aspect-video bg-[#111] mb-6 flex items-center justify-center border border-[#222] overflow-hidden relative rounded-lg">
 
-                    {product.image ? (
+                    {resolveImageUrl(product.image) ? (
                       <img
-                        src={`${import.meta.env.VITE_BACKEND_URL}/${product.image}`}
+                        src={resolveImageUrl(product.image)}
                         alt={product.name}
                         className="w-full h-full object-cover"
+                        onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                       />
                     ) : (
                       <div className="text-gray-600 text-xs uppercase">

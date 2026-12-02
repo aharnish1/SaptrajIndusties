@@ -5,6 +5,7 @@ import { ArrowLeft, ExternalLink } from 'lucide-react';
 import aboutBg from "../assets/aboutBg.jpeg";
 import Card from '../components/UI/Card';
 import { projectsAPI } from '../services/api';
+import { resolveImageUrl } from '../utils/imageUrl';
 import './ProjectDetail.css';
 
 // ---- Rich-text rendering for plain-text descriptions -----------------------
@@ -139,7 +140,7 @@ const ProjectDetail = () => {
     const projectTitle = project.title || 'Project';
     const projectDescription = (project.description || '').toString().trim();
     const projectImage = project.image
-      ? `${import.meta.env.VITE_BACKEND_URL}/${project.image}`
+      ? (resolveImageUrl(project.image) || null)
       : null;
     const pageUrl = `${window.location.origin}/projects/${project._id || project.id || projectId}`;
 
@@ -225,7 +226,7 @@ const ProjectDetail = () => {
     });
 
   const imageUrl = project.image
-    ? `${import.meta.env.VITE_BACKEND_URL}/${project.image}`
+    ? (resolveImageUrl(project.image) || null)
     : null;
 
   return (
@@ -276,6 +277,7 @@ const ProjectDetail = () => {
                     src={imageUrl}
                     alt={project.title}
                     className="w-full h-full object-cover"
+                    onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                   />
                 ) : (
                   <div className="w-full h-full flex items-center justify-center text-gray-600 font-mono text-xs uppercase">
@@ -288,9 +290,10 @@ const ProjectDetail = () => {
                   {project.images.slice(1).map((img, idx) => (
                     <img
                       key={idx}
-                      src={`${import.meta.env.VITE_BACKEND_URL}/${img}`}
+                      src={resolveImageUrl(img)}
                       alt={`${project.title} image ${idx + 2}`}
                       className="w-full h-24 object-cover border border-[#222] rounded hover:border-accent-primary/50 transition-colors cursor-pointer"
+                      onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                     />
                   ))}
                 </div>
@@ -345,9 +348,10 @@ const ProjectDetail = () => {
                       {item.image && (
                         <div className="aspect-video bg-[#111] border border-[#222] overflow-hidden rounded-lg relative">
                           <img
-                            src={`${import.meta.env.VITE_BACKEND_URL}/${item.image}`}
+                            src={resolveImageUrl(item.image)}
                             alt={item.caption || project.title}
                             className="w-full h-full object-cover"
+                            onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                           />
                         </div>
                       )}

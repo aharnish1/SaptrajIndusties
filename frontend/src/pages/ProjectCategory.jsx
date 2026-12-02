@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react';
 import aboutBg from "../assets/aboutBg.jpeg";
 import Card from '../components/UI/Card';
 import { projectsAPI } from '../services/api';
+import { resolveImageUrl } from '../utils/imageUrl';
 
 // Canonical project categories used across the public website.
 // Slugs are SEO-friendly and map to the exact category strings stored in MongoDB.
@@ -162,11 +163,12 @@ const ProjectCategory = () => {
                   >
                     <Card className="hover:border-accent-primary/50 transition-all duration-300 cursor-pointer">
                       <div className="aspect-video bg-[#111] mb-6 flex items-center justify-center border border-[#222] overflow-hidden relative rounded-lg">
-                        {project.image ? (
+                        {resolveImageUrl(project.image) ? (
                           <img
-                            src={`${import.meta.env.VITE_BACKEND_URL}/${project.image}`}
+                            src={resolveImageUrl(project.image)}
                             alt={project.title}
                             className="w-full h-full object-cover"
+                            onError={(e) => { e.currentTarget.style.visibility = 'hidden'; }}
                           />
                         ) : (
                           <div className="text-gray-600 font-mono text-xs uppercase">
